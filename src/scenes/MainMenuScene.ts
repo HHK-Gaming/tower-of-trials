@@ -5,9 +5,26 @@ export default class MainMenuScene extends Phaser.Scene {
     super("MainMenuScene");
   }
 
+  preload() {
+    this.load.image("menu-bg", "assets/images/menu-bg-4k.png");
+  }
+
   create() {
+    const cx = this.scale.width / 2;
+
     this.add
-      .text(400, 130, "Tower of Trials", { fontSize: "44px" })
+      .image(0, 0, "menu-bg")
+      .setOrigin(0)
+      .setDisplaySize(this.scale.width, this.scale.height);
+
+    this.add
+      .text(cx, 130, "Tower of Trials", {
+        fontSize: "52px",
+        fontStyle: "bold",
+        color: "#ffd166",
+        stroke: "#3a0a0a",
+        strokeThickness: 10,
+      })
       .setOrigin(0.5);
 
     const save = localStorage.getItem("tot-save");
@@ -19,10 +36,7 @@ export default class MainMenuScene extends Phaser.Scene {
     this.addButton(
       320,
       "Tiếp tục",
-      () => {
-        const data = JSON.parse(save!);
-        this.scene.start("GameScene", data);
-      },
+      () => this.scene.start("GameScene", JSON.parse(save!)),
       !!save,
     );
 
@@ -34,7 +48,7 @@ export default class MainMenuScene extends Phaser.Scene {
     this.addButton(460, "Thoát", () => {
       this.children.removeAll();
       this.add
-        .text(400, 300, "Cảm ơn bạn đã chơi!\nBạn có thể đóng tab này.", {
+        .text(cx, 300, "Cảm ơn bạn đã chơi!\nBạn có thể đóng tab này.", {
           fontSize: "24px",
           align: "center",
         })
@@ -48,21 +62,24 @@ export default class MainMenuScene extends Phaser.Scene {
     onClick: () => void,
     enabled = true,
   ) {
-    const box = this.add.rectangle(400, y, 240, 52, 0x333355);
+    const cx = this.scale.width / 2;
+    const box = this.add
+      .rectangle(cx, y, 200, 52, 0x3a0d12, 0.9)
+      .setStrokeStyle(3, 0xf2a33a);
     const text = this.add
-      .text(400, y, label, { fontSize: "22px" })
+      .text(cx, y, label, { fontSize: "22px", color: "#ffe8b0" })
       .setOrigin(0.5);
 
     if (!enabled) {
-      box.setAlpha(0.4);
+      box.setAlpha(0.6);
       text.setAlpha(0.4);
       return;
     }
 
     box
       .setInteractive({ useHandCursor: true })
-      .on("pointerover", () => box.setFillStyle(0x5555aa))
-      .on("pointerout", () => box.setFillStyle(0x333355))
+      .on("pointerover", () => box.setFillStyle(0xb8341f, 1))
+      .on("pointerout", () => box.setFillStyle(0x3a0d12, 0.9))
       .on("pointerdown", onClick);
   }
 }

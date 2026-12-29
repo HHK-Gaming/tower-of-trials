@@ -4,7 +4,7 @@ import GameScene from "./scenes/GameScene.js";
 
 new Phaser.Game({
   type: Phaser.AUTO,
-  width: 800,
+  width: 1300,
   height: 600,
   scale: {
     mode: Phaser.Scale.FIT,
