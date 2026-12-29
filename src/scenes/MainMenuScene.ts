@@ -6,7 +6,7 @@ export default class MainMenuScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image("menu-bg", "assets/images/menu-bg-action.png");
+    this.load.image("menu-bg", "assets/images/menu-bg-4k.png");
   }
 
   create() {
