@@ -1,4 +1,5 @@
 import * as Phaser from "phaser";
+import { loadSave } from "../save.js";
 
 export default class MainMenuScene extends Phaser.Scene {
   constructor() {
@@ -17,17 +18,7 @@ export default class MainMenuScene extends Phaser.Scene {
       .setOrigin(0)
       .setDisplaySize(this.scale.width, this.scale.height);
 
-    this.add
-      .text(cx, 130, "Tower of Trials", {
-        fontSize: "52px",
-        fontStyle: "bold",
-        color: "#ffd166",
-        stroke: "#3a0a0a",
-        strokeThickness: 10,
-      })
-      .setOrigin(0.5);
-
-    const save = localStorage.getItem("tot-save");
+    const save = loadSave();
 
     this.addButton(250, "Bắt đầu", () =>
       this.scene.start("GameScene", { floor: 0 }),
@@ -36,7 +27,7 @@ export default class MainMenuScene extends Phaser.Scene {
     this.addButton(
       320,
       "Tiếp tục",
-      () => this.scene.start("GameScene", JSON.parse(save!)),
+      () => this.scene.start(save!.scene, save!),
       !!save,
     );
 
