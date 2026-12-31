@@ -2,6 +2,7 @@ import * as Phaser from "phaser";
 import { Player } from "../entities/Player.js";
 import { autoSave, type SaveData } from "../save.js";
 import { FOREST_COLLISION } from "../map/collision.js";
+import { addUI } from "./UIScene.js";
 
 export class GameScene extends Phaser.Scene {
   private player!: Player;
@@ -26,7 +27,8 @@ export class GameScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, 2880, 1920);
 
     this.player = new Player(this, this.saved.x ?? 820, this.saved.y ?? 1208);
-    autoSave(this, this.player);
+    autoSave(this, this.player); //save game
+    addUI(this, this.player); // menu
 
     // Vùng cấm đi
     const walls = this.physics.add.staticGroup();
