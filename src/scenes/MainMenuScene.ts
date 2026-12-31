@@ -1,9 +1,16 @@
 import * as Phaser from "phaser";
-import { loadSave } from "../save.js";
+import { FONT } from "../font.js";
+import { loadSave, describeSave, SLOTS } from "../save.js";
 
 export default class MainMenuScene extends Phaser.Scene {
   constructor() {
     super("MainMenuScene");
+  }
+
+  private showSlots = false;
+
+  init(data: { showSlots?: boolean }) {
+    this.showSlots = !!data.showSlots;
   }
 
   preload() {
@@ -18,7 +25,10 @@ export default class MainMenuScene extends Phaser.Scene {
       .setOrigin(0)
       .setDisplaySize(this.scale.width, this.scale.height);
 
-    const save = loadSave();
+    if (this.showSlots) {
+      this.showSaveList();
+      return;
+    }
 
     this.addButton(250, "Bắt đầu", () =>
       this.scene.start("GameScene", { floor: 0 }),
@@ -27,8 +37,8 @@ export default class MainMenuScene extends Phaser.Scene {
     this.addButton(
       320,
       "Tiếp tục",
-      () => this.scene.start(save!.scene, save!),
-      !!save,
+      () => this.scene.restart({ showSlots: true }),
+      [0, ...SLOTS].some((slot) => loadSave(slot)),
     );
 
     this.addButton(390, "Cài đặt", () => {
@@ -40,6 +50,8 @@ export default class MainMenuScene extends Phaser.Scene {
       this.children.removeAll();
       this.add
         .text(cx, 300, "Cảm ơn bạn đã chơi!\nBạn có thể đóng tab này.", {
+          fontFamily: FONT,
+          padding: { y: 3 },
           fontSize: "24px",
           align: "center",
         })
@@ -47,18 +59,38 @@ export default class MainMenuScene extends Phaser.Scene {
     });
   }
 
+  private showSaveList() {
+    [0, ...SLOTS].forEach((slot, i) => {
+      const data = loadSave(slot);
+      this.addButton(
+        200 + i * 70,
+        describeSave(slot),
+        () => this.scene.start(data!.scene, data!),
+        !!data,
+        460,
+      );
+    });
+    this.addButton(490, "Quay lại", () => this.scene.restart({}));
+  }
+
   private addButton(
     y: number,
     label: string,
     onClick: () => void,
     enabled = true,
+    width = 200,
   ) {
     const cx = this.scale.width / 2;
     const box = this.add
-      .rectangle(cx, y, 200, 52, 0x3a0d12, 0.9)
+      .rectangle(cx, y, width, 52, 0x3a0d12, 0.9)
       .setStrokeStyle(3, 0xf2a33a);
     const text = this.add
-      .text(cx, y, label, { fontSize: "22px", color: "#ffe8b0" })
+      .text(cx, y, label, {
+        fontFamily: FONT,
+        padding: { y: 3 },
+        fontSize: "22px",
+        color: "#ffe8b0",
+      })
       .setOrigin(0.5);
 
     if (!enabled) {

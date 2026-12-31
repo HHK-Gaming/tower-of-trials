@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-
+import type { Stats } from "../types/index.js";
 const SPEED = 500;
 
 type Keys = Record<
@@ -9,6 +9,14 @@ type Keys = Record<
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
   private keys: Keys;
+  stats: Stats = {
+    hp: 100,
+    maxHp: 100,
+    mp: 50,
+    maxMp: 50,
+    attack: 10,
+    speed: 200,
+  };
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y, "player");
