@@ -18,6 +18,7 @@ export default class MainMenuScene extends Phaser.Scene {
   }
 
   create() {
+    this.registry.remove("gatePass");
     const cx = this.scale.width / 2;
 
     this.add

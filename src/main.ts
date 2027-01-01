@@ -4,6 +4,7 @@ import { GameScene } from "./scenes/GameScene.js";
 import { TownScene } from "./scenes/TownScene.js";
 import { UIScene } from "./scenes/UIScene.js";
 import { loadFont } from "./font.js";
+import { CastleScene } from "./scenes/CastleScene.js";
 
 loadFont().then(() => {
   new Phaser.Game({
@@ -15,6 +16,6 @@ loadFont().then(() => {
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
     physics: { default: "arcade", arcade: { debug: true } },
-    scene: [MainMenuScene, GameScene, TownScene, UIScene],
+    scene: [MainMenuScene, GameScene, TownScene, CastleScene, UIScene],
   });
 });
