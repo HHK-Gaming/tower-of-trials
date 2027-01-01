@@ -28,3 +28,26 @@ cách push code từ nhánh lên github
    git branch -d feature/test
 7. Xoá branch đã tạo để push code trên github
    git push origin --delete feature/player-movement-and-set-map
+
+Đồng bộ github-main sang gitlab-main
+
+# 1. Lấy code mới nhất từ GitHub
+
+git fetch origin
+
+# 2. Cập nhật local main
+
+git switch main
+git pull --ff-only origin main
+
+# 3. Tạo nhánh đồng bộ
+
+git switch -c sync/github-main-YYYYMMDD
+
+# 4. Đẩy lên GitLab
+
+git push -u gitlab sync/github-main-YYYYMMDD
+
+# 5. Tạo MR trên GitLab
+
+# sync/github-main-YYYYMMDD -> main

@@ -66,14 +66,16 @@ export default class MainMenuScene extends Phaser.Scene {
       this.addButton(
         200 + i * 70,
         describeSave(slot),
-        () => this.scene.start(data!.scene, data!),
+        () => {
+          this.registry.set("gatePass", data!.gatePass); // nạp lại quyền qua cổng
+          this.scene.start(data!.scene, data!);
+        },
         !!data,
         460,
       );
     });
     this.addButton(490, "Quay lại", () => this.scene.restart({}));
   }
-
   private addButton(
     y: number,
     label: string,

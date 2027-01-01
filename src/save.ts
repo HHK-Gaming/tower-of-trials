@@ -6,10 +6,17 @@ const SAVE_KEY = "tot-save";
 export const SLOTS = [1, 2, 3];
 const keyOf = (slot: number) => (slot === 0 ? SAVE_KEY : `${SAVE_KEY}-${slot}`);
 
+const MAP_NAMES: Record<string, string> = {
+  GameScene: "Rừng",
+  TownScene: "Thành",
+  CastleScene: "Lâu đài", // đổi theo key thật, không có thì xóa
+};
+
 export interface SaveData {
   scene: string;
   x: number;
   y: number;
+  gatePass?: unknown;
   time?: number;
 }
 
@@ -27,10 +34,13 @@ export function saveGame(
   player: { x: number; y: number },
   slot = 0,
 ) {
+  if (scene.cameras.main.fadeEffect.isRunning) return; // đang chuyển map
+
   const data: SaveData = {
     scene: scene.scene.key,
     x: Math.round(player.x),
     y: Math.round(player.y),
+    gatePass: scene.registry.get("gatePass"),
     time: Date.now(),
   };
   localStorage.setItem(keyOf(slot), JSON.stringify(data));
@@ -63,7 +73,7 @@ export function describeSave(slot: number) {
   const data = loadSave(slot);
   if (!data) return `${name}: trống`;
 
-  const map = data.scene === "TownScene" ? "Thành" : "Rừng";
+  const map = MAP_NAMES[data.scene] ?? data.scene;
   const time = data.time ? new Date(data.time).toLocaleString("vi-VN") : "";
   return `${name}: ${map}  ${time}`;
 }
