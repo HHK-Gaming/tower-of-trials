@@ -22,9 +22,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image("forest", "assets/images/map/forest_start_new.png");
-    this.load.image("player", "assets/images/character/knight.png");
-  }
+  this.load.image("forest", "assets/images/map/forest_start_new.png");
+  this.load.spritesheet("player", "assets/images/character/knight_move_set.png", {
+    frameWidth: 176,  // đổi số này = (chiều rộng ảnh PNG) / 4
+    frameHeight: 176, // đổi số này = (chiều cao ảnh PNG) / 4
+  });
+}
 
   create() {
     // Ảnh gốc 1248x831 nên phải kéo giãn cho vừa world

@@ -46,10 +46,13 @@ export class TownScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image("gate_open", "assets/images/map/bridge_gate_open.png");
-    this.load.image("gate_close", "assets/images/map/bridge_gate_close.png");
-    this.load.image("player", "assets/images/character/knight.png");
-  }
+  this.load.image("gate_open", "assets/images/map/bridge_gate_open.png");
+  this.load.image("gate_close", "assets/images/map/bridge_gate_close.png");
+  this.load.spritesheet("player", "assets/images/character/knight_walk.png", {
+    frameWidth: 176,  // đổi số này = (chiều rộng ảnh PNG) / 4
+    frameHeight: 176, // đổi số này = (chiều cao ảnh PNG) / 4
+  });
+}
 
   create() {
     this.dialog = undefined;
@@ -118,12 +121,13 @@ export class TownScene extends Phaser.Scene {
   }
 
   update() {
-    if (this.dialog || this.busy) {
-      (this.player.body as Phaser.Physics.Arcade.Body).setVelocity(0, 0);
-      return;
-    }
-    this.player.move();
+  if (this.dialog || this.busy) {
+    (this.player.body as Phaser.Physics.Arcade.Body).setVelocity(0, 0);
+    this.player.anims.stop(); // dừng animation khi đứng thoại/chuyển cảnh
+    return;
   }
+  this.player.move();
+}
 
   private portal(x: number, y: number, w: number, h: number, go: () => void) {
     const zone = this.add.zone(x, y, w, h);
