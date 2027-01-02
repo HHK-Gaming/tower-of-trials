@@ -2,17 +2,9 @@ import * as Phaser from "phaser";
 import { FONT } from "../font.js";
 import { saveGame } from "../save.js";
 import { buildSavePanel } from "../savePanel.js";
-import type { Stats } from "../types/index.js";
 
+import { buildInventory } from "../inventoryPanel.js";
 // chỉ số tạm, sau này lấy từ nhân vật
-const STATS: Stats = {
-  hp: 100,
-  maxHp: 100,
-  mp: 50,
-  maxMp: 50,
-  attack: 10,
-  speed: 200,
-};
 
 // bảng màu và font chung
 const GOLD = 0xc9a24a;
@@ -144,7 +136,14 @@ export class UIScene extends Phaser.Scene {
     const cy = this.scale.height / 2;
 
     if (title === "Kho đồ") {
-      this.panel = this.add.container(0, 0, this.buildInventory(cx, cy));
+      const items = buildInventory(
+        this,
+        cx,
+        cy,
+        (x, y, w, h) => this.frame(x, y, w, h),
+        () => this.toggle("Kho đồ"),
+      );
+      this.panel = this.add.container(0, 0, items);
       return;
     }
 
@@ -264,32 +263,6 @@ export class UIScene extends Phaser.Scene {
     items.push(hero);
 
     // chỉ số nhân vật, dòng cuối là chỉ số ẩn
-    const rows: [string, string][] = [
-      ["Máu", `${STATS.hp}/${STATS.maxHp}`],
-      ["Mana", `${STATS.mp}/${STATS.maxMp}`],
-      ["Tấn công", `${STATS.attack}`],
-      ["Tốc độ", `${STATS.speed}`],
-      ["Chỉ số ẩn", "???"],
-    ];
-    rows.forEach(([name, value], i) => {
-      const y = top + 44 + i * 38;
-      const hidden = value === "???";
-      const row = box(left + 280, y, 176, 36);
-      if (hidden) row.setStrokeStyle(2, 0x7b4fa6);
-      items.push(
-        this.add
-          .text(left + 290, y + 18, name, style(hidden ? "#b98be0" : "#c9b283"))
-          .setOrigin(0, 0.5),
-        this.add
-          .text(
-            left + 446,
-            y + 18,
-            value,
-            style(hidden ? "#b98be0" : "#ffffff"),
-          )
-          .setOrigin(1, 0.5),
-      );
-    });
 
     // túi đồ 3x9
     for (let i = 0; i < 27; i++) {
